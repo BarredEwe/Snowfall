@@ -14,14 +14,16 @@ struct MenuBarSettings: View {
         VStack(alignment: .leading, spacing: 16) {
             // --- PRESETS ---
             HStack {
-                Text("Режим:")
+                Text("settings.mode")
                     .fontWeight(.medium)
                 Spacer()
-                Picker("", selection: $selectedPreset) {
+                Picker(selection: $selectedPreset) {
                     ForEach(SnowPreset.allCases, id: \.self) { preset in
                         Text(LocalizedStringKey(preset.titleKey))
                             .tag(preset)
                     }
+                } label: {
+                    EmptyView()
                 }
                 .labelsHidden()
                 .frame(width: 160)
@@ -40,7 +42,7 @@ struct MenuBarSettings: View {
             // --- SPEED ---
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Text("Скорость")
+                    Text("settings.speed")
                     Spacer()
                     Text(String(format: "%.1f - %.1f", minSpeed, maxSpeed))
                         .monospacedDigit()
@@ -48,14 +50,20 @@ struct MenuBarSettings: View {
                 }
 
                 HStack {
-                    Text("Min").font(.caption).foregroundStyle(.secondary)
+                    Text("settings.min")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize()
                     Slider(value: $minSpeed, in: 0.1...8.0) { _ in
                         switchToCustom()
                     }
                 }
 
                 HStack {
-                    Text("Max").font(.caption).foregroundStyle(.secondary)
+                    Text("settings.max")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize()
                     Slider(value: $maxSpeed, in: 0.1...8.0) { _ in
                         switchToCustom()
                     }
@@ -65,7 +73,7 @@ struct MenuBarSettings: View {
             // --- SIZE ---
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Text("Размер")
+                    Text("settings.size")
                     Spacer()
                     Text(String(format: "%.0f - %.0f", minSize, maxSize))
                         .monospacedDigit()
@@ -73,14 +81,20 @@ struct MenuBarSettings: View {
                 }
 
                 HStack {
-                    Text("Min").font(.caption).foregroundStyle(.secondary)
+                    Text("settings.min")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize()
                     Slider(value: $minSize, in: 1...25) { _ in
                         switchToCustom()
                     }
                 }
 
                 HStack {
-                    Text("Max").font(.caption).foregroundStyle(.secondary)
+                    Text("settings.max")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize()
                     Slider(value: $maxSize, in: 1...25) { _ in
                         switchToCustom()
                     }
@@ -90,9 +104,9 @@ struct MenuBarSettings: View {
             // --- COUNT ---
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Text("Количество")
+                    Text("settings.quantity")
                     Spacer()
-                    Text("\(Int(maxSnowflakes))")
+                    Text(String(Int(maxSnowflakes)))
                         .monospacedDigit()
                         .foregroundStyle(.secondary)
                 }
@@ -105,9 +119,9 @@ struct MenuBarSettings: View {
             // --- WIND ---
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Text("Сила ветра")
+                    Text("settings.wind_strength")
                     Spacer()
-                    Text("\(Int(windStrength))")
+                    Text(String(Int(windStrength)))
                         .monospacedDigit()
                         .foregroundStyle(.secondary)
                 }
@@ -119,10 +133,11 @@ struct MenuBarSettings: View {
 
             Divider()
 
-            Toggle("Взаимодействие с окнами", isOn: $windowInteraction)
+            Toggle("settings.window_interaction", isOn: $windowInteraction)
+                .fixedSize(horizontal: false, vertical: true)
 
             HStack {
-                Button("Сбросить") {
+                Button("settings.reset") {
                     applyPreset(.comfort)
                 }
                 .buttonStyle(.plain)
@@ -130,7 +145,7 @@ struct MenuBarSettings: View {
 
                 Spacer()
 
-                Button("Выход") {
+                Button("settings.quit") {
                     NSApplication.shared.terminate(nil)
                 }
                 .buttonStyle(.bordered)
